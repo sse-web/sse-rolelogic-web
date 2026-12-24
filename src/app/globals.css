@@ -10,7 +10,19 @@
   --rl-text-primary: #f8fafc;
   --rl-text-secondary: #cbd5e1;
   --rl-text-muted: #94a3b8;
-  --rl-orbit-bg: radial-gradient(circle at 50% 54%, rgba(30, 41, 82, 0.72) 0%, rgba(8, 12, 28, 0.96) 62%, #050814 100%);
+  --rl-nav-bg: rgba(6, 10, 24, 0.9);
+  --rl-nav-border: rgba(99, 102, 241, 0.18);
+  --rl-nav-btn-bg: rgba(15, 23, 42, 0.9);
+  --rl-nav-btn-border: rgba(30, 41, 59, 0.95);
+  --rl-nav-hover-bg: rgba(30, 41, 59, 0.72);
+  --rl-dropdown-bg: #0b1124;
+  --rl-dropdown-border: rgba(51, 65, 85, 0.85);
+  --rl-accent-indigo: #a5b4fc;
+  --rl-accent-cyan: #22d3ee;
+  --rl-accent-emerald: #34d399;
+  --rl-accent-violet: #c4b5fd;
+  --rl-accent-rose: #fda4af;
+  --rl-orbit-bg: radial-gradient(circle at 50% 54%, rgba(30, 41, 82, 0.78) 0%, rgba(8, 12, 28, 0.96) 62%, #050814 100%);
 }
 
 html.light {
@@ -23,6 +35,18 @@ html.light {
   --rl-text-primary: #0f172a;
   --rl-text-secondary: #334155;
   --rl-text-muted: #64748b;
+  --rl-nav-bg: rgba(255, 255, 255, 0.9);
+  --rl-nav-border: rgba(226, 232, 240, 0.95);
+  --rl-nav-btn-bg: #f8fafc;
+  --rl-nav-btn-border: #cbd5e1;
+  --rl-nav-hover-bg: rgba(99, 102, 241, 0.08);
+  --rl-dropdown-bg: #ffffff;
+  --rl-dropdown-border: #cbd5e1;
+  --rl-accent-indigo: #4338ca;
+  --rl-accent-cyan: #0e7490;
+  --rl-accent-emerald: #047857;
+  --rl-accent-violet: #6d28d9;
+  --rl-accent-rose: #be123c;
   --rl-orbit-bg: radial-gradient(circle at 50% 54%, rgba(19, 27, 56, 0.96) 0%, rgba(9, 13, 30, 0.98) 70%, #060916 100%);
 }
 
@@ -72,14 +96,49 @@ select optgroup {
 /* Comfortable touch targets for icon-sized buttons on touch devices. */
 @media (pointer: coarse) {
   .rl-tap {
-    min-width: 40px;
-    min-height: 40px;
+    min-width: 36px;
+    min-height: 36px;
   }
 }
 
 :focus-visible {
   outline: 2px solid #818cf8;
   outline-offset: 2px;
+}
+
+.rl-header {
+  background-color: var(--rl-nav-bg);
+  border-color: var(--rl-nav-border);
+}
+
+.rl-nav-btn {
+  background-color: var(--rl-nav-btn-bg);
+  border-color: var(--rl-nav-btn-border);
+  color: var(--rl-text-secondary);
+}
+
+.rl-nav-btn:hover {
+  border-color: rgba(99, 102, 241, 0.6);
+  color: var(--rl-text-primary);
+}
+
+.rl-nav-link {
+  color: var(--rl-text-secondary);
+}
+
+.rl-nav-link:hover {
+  background-color: var(--rl-nav-hover-bg);
+  color: var(--rl-text-primary);
+}
+
+.rl-nav-link-active {
+  background-color: rgba(99, 102, 241, 0.16);
+  color: var(--rl-accent-indigo);
+}
+
+.rl-dropdown {
+  background-color: var(--rl-dropdown-bg);
+  border-color: var(--rl-dropdown-border);
 }
 
 .rl-card {
@@ -118,13 +177,35 @@ select optgroup {
   color: var(--rl-text-muted);
 }
 
+.rl-accent-indigo {
+  color: var(--rl-accent-indigo);
+}
+
+.rl-accent-cyan {
+  color: var(--rl-accent-cyan);
+}
+
+.rl-accent-emerald {
+  color: var(--rl-accent-emerald);
+}
+
+.rl-accent-violet {
+  color: var(--rl-accent-violet);
+}
+
+.rl-accent-rose {
+  color: var(--rl-accent-rose);
+}
+
 .rl-divider {
   border-color: var(--rl-border-subtle);
 }
 
-/* Cosmic Solar System Canvas */
+/* Cosmic Solar System Canvas — keep starfield layered OVER --rl-orbit-bg so
+   light mode never bleeds through behind the stars. */
 .rl-orbit-stage {
-  background: var(--rl-orbit-bg);
+  background-color: #060916;
+  background-image: var(--rl-orbit-bg);
   position: relative;
   overflow: hidden;
 }
@@ -138,6 +219,19 @@ select optgroup {
     radial-gradient(1.5px 1.5px at 48% 12%, rgba(192, 132, 252, 0.65), transparent),
     radial-gradient(1px 1px at 62% 88%, rgba(52, 211, 153, 0.6), transparent),
     radial-gradient(1.5px 1.5px at 20% 82%, rgba(251, 191, 36, 0.55), transparent);
+}
+
+.rl-orbit-stage.rl-starfield {
+  background-color: #060916;
+  background-image:
+    radial-gradient(1.5px 1.5px at 14% 22%, rgba(255, 255, 255, 0.55), transparent),
+    radial-gradient(1px 1px at 32% 68%, rgba(129, 140, 248, 0.7), transparent),
+    radial-gradient(1.5px 1.5px at 78% 18%, rgba(56, 189, 248, 0.7), transparent),
+    radial-gradient(1px 1px at 85% 74%, rgba(255, 255, 255, 0.5), transparent),
+    radial-gradient(1.5px 1.5px at 48% 12%, rgba(192, 132, 252, 0.65), transparent),
+    radial-gradient(1px 1px at 62% 88%, rgba(52, 211, 153, 0.6), transparent),
+    radial-gradient(1.5px 1.5px at 20% 82%, rgba(251, 191, 36, 0.55), transparent),
+    var(--rl-orbit-bg);
 }
 
 @keyframes orbitSpin {
@@ -208,14 +302,23 @@ select optgroup {
   scrollbar-width: none;
 }
 
-/* Orbit ring sizes: small on phones so pills are not clipped by the stage,
-   original sizes from the sm breakpoint up. Pill radius = ring / 2. */
+/* Orbit ring sizes: compact on narrow phones so outer pills never clip
+   or collide with inner rings, expanding smoothly on wider screens. */
 .rl-orbit-system {
-  --ring-out: 240px;
-  --ring-mid: 180px;
-  --ring-in: 120px;
-  --sun: 56px;
-  --pill-max: 78px;
+  --ring-out: 196px;
+  --ring-mid: 140px;
+  --ring-in: 88px;
+  --sun: 46px;
+  --pill-max: 66px;
+}
+@media (min-width: 400px) {
+  .rl-orbit-system {
+    --ring-out: 214px;
+    --ring-mid: 154px;
+    --ring-in: 96px;
+    --sun: 50px;
+    --pill-max: 74px;
+  }
 }
 @media (min-width: 640px) {
   .rl-orbit-system {

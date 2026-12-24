@@ -167,3 +167,64 @@ export async function enqueueBotSyncJob(params: {
   });
   return String(inserted.insertedId);
 }
+
+export type GuildActivationStatus = "active" | "inactive" | "removed" | "unknown";
+
+/**
+ * Checks sse_bot_core's activation database (`sse_bots_user.activated_servers`)
+ * so the web dashboard knows whether WebSync will run for this guild.
+ * Returns "unknown" when BOT_ACTIVATION_ID or DISCORD_CLIENT_ID is not configured.
+ */
+export async function getGuildActivationStatus(
+  guildId: string
+): Promise<GuildActivationStatus> {
+  const botActivationId = (process.env.BOT_ACTIVATION_ID || "").trim();
+  const discordBotId = (process.env.DISCORD_CLIENT_ID || "").trim();
+  if (!botActivationId || !discordBotId) {
+    return "unknown";
+  }
+
+  try {
+    const client = await getMongoClient();
+    const activationDbName =
+      (process.env.ACTIVATION_DATABASE || "").trim() || "sse_bots_user";
+    const activationDb = client.db(activationDbName);
+
+    const botRecord = await activationDb.collection<Document>("bots").findOne({
+      activation_id: botActivationId,
+      discord_bot_id: discordBotId,
+      status: "active",
+    });
+    if (!botRecord) {
+      return "removed";
+    }
+
+    const serverRecord = await activationDb
+      .collection<Document>("activated_servers")
+      .findOne({
+        bot_activation_id: botActivationId,
+        discord_bot_id: discordBotId,
+        guild_id: String(guildId),
+      });
+
+    if (!serverRecord) {
+      return "removed";
+    }
+
+    const rawStatus = String(serverRecord.status || "").toLowerCase();
+    if (rawStatus !== "active") {
+      return rawStatus === "inactive" ? "inactive" : "removed";
+    }
+
+    if (serverRecord.expires_at) {
+      const expiry = new Date(serverRecord.expires_at as string | Date);
+      if (!Number.isNaN(expiry.getTime()) && expiry.getTime() <= Date.now()) {
+        return "inactive";
+      }
+    }
+
+    return "active";
+  } catch {
+    return "unknown";
+  }
+}

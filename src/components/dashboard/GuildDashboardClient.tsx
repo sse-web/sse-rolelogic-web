@@ -30,6 +30,7 @@ import { AutoroleTab } from "@/components/dashboard/AutoroleTab";
 import { ReactionPanelsTab } from "@/components/dashboard/ReactionPanelsTab";
 import { SafeguardAuditTab } from "@/components/dashboard/SafeguardAuditTab";
 import type {
+  ActivationStatus,
   AuditOverviewDTO,
   AutoroleConfigDTO,
   BotPermissionsCheck,
@@ -48,6 +49,7 @@ const STALL_MS = 90_000;
 
 interface OverviewResponse {
   botInstalled: boolean;
+  activationStatus?: ActivationStatus;
   inviteUrl?: string;
   guild: { id: string; name: string; iconUrl: string | null };
   roles?: DiscordRoleDTO[];
@@ -422,16 +424,28 @@ export function GuildDashboardClient({ guildId }: { guildId: string }) {
               <div className="rl-text-primary max-w-[150px] truncate text-xs font-extrabold sm:max-w-[200px]">
                 {data?.guild.name || guildId}
               </div>
-              <div className="text-[10px] font-semibold text-emerald-400">
-                Bot Connected
+              <div
+                className={`text-[10px] font-semibold ${
+                  data?.activationStatus === "inactive"
+                    ? "text-amber-500"
+                    : data?.activationStatus === "removed"
+                    ? "text-rose-500"
+                    : "rl-accent-emerald"
+                }`}
+              >
+                {data?.activationStatus === "inactive"
+                  ? "Bot Deactivated"
+                  : data?.activationStatus === "removed"
+                  ? "Activation Required"
+                  : "Bot Connected"}
               </div>
             </div>
             <ChevronDown className="rl-text-muted ml-1 h-4 w-4" />
           </button>
 
           {switcherOpen && (
-            <div className="absolute left-0 top-14 z-40 w-[min(16rem,calc(100vw-2.5rem))] rounded-2xl border border-slate-700/80 bg-[#0b1124] p-2 shadow-2xl">
-              <div className="px-2.5 py-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+            <div className="rl-dropdown absolute left-0 top-14 z-40 w-[min(16rem,calc(100vw-2.5rem))] rounded-2xl border p-2 shadow-2xl">
+              <div className="rl-text-muted px-2.5 py-1.5 text-[10px] font-bold uppercase tracking-wider">
                 Switch Discord Server
               </div>
               <div className="max-h-60 space-y-1 overflow-y-auto">
@@ -442,8 +456,8 @@ export function GuildDashboardClient({ guildId }: { guildId: string }) {
                     onClick={() => setSwitcherOpen(false)}
                     className={`flex items-center gap-2.5 rounded-xl px-2.5 py-2 text-xs font-bold transition ${
                       g.id === guildId
-                        ? "bg-indigo-600/25 text-indigo-300"
-                        : "text-slate-200 hover:bg-slate-800/80"
+                        ? "rl-nav-link-active"
+                        : "rl-nav-link"
                     }`}
                   >
                     {g.iconUrl ? (
@@ -454,7 +468,7 @@ export function GuildDashboardClient({ guildId }: { guildId: string }) {
                         className="h-6 w-6 rounded-md object-cover"
                       />
                     ) : (
-                      <span className="flex h-6 w-6 items-center justify-center rounded-md bg-slate-800 text-[9px] font-black">
+                      <span className="rl-inset rl-text-primary flex h-6 w-6 items-center justify-center rounded-md text-[9px] font-black">
                         {g.name.slice(0, 2).toUpperCase()}
                       </span>
                     )}
@@ -462,11 +476,11 @@ export function GuildDashboardClient({ guildId }: { guildId: string }) {
                   </Link>
                 ))}
               </div>
-              <div className="mt-1 border-t border-slate-800 pt-1">
+              <div className="rl-divider mt-1 border-t pt-1">
                 <Link
                   href="/dashboard"
                   onClick={() => setSwitcherOpen(false)}
-                  className="block rounded-xl px-2.5 py-2 text-center text-[11px] font-bold text-indigo-400 hover:bg-slate-800/60"
+                  className="rl-accent-indigo rl-nav-link block rounded-xl px-2.5 py-2 text-center text-[11px] font-bold transition"
                 >
                   View All Servers →
                 </Link>
@@ -551,6 +565,35 @@ export function GuildDashboardClient({ guildId }: { guildId: string }) {
               <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />
             )}
             <span className="min-w-0 break-words">{toast.msg}</span>
+          </div>
+        </div>
+      )}
+
+      {(data?.activationStatus === "inactive" || data?.activationStatus === "removed") && (
+        <div
+          className={`flex items-start gap-3 rounded-2xl border px-4 py-3 text-xs ${
+            data.activationStatus === "inactive"
+              ? "border-amber-500/40 bg-amber-500/10"
+              : "border-rose-500/40 bg-rose-500/10"
+          }`}
+        >
+          <AlertTriangle
+            className={`mt-0.5 h-4 w-4 shrink-0 ${
+              data.activationStatus === "inactive" ? "text-amber-500" : "text-rose-500"
+            }`}
+          />
+          <div className="min-w-0 space-y-0.5">
+            <div className="rl-text-primary font-extrabold">
+              {data.activationStatus === "inactive"
+                ? "Bot is currently deactivated in this server"
+                : "Bot is not activated in this server"}
+            </div>
+            <p className="rl-text-secondary">
+              WebSync only runs while the bot is active.{" "}
+              {data.activationStatus === "inactive"
+                ? "Run /reactivate in Discord to resume syncing dashboard edits."
+                : "Run /activation in Discord to activate this server before syncing."}
+            </p>
           </div>
         </div>
       )}
@@ -674,7 +717,7 @@ export function GuildDashboardClient({ guildId }: { guildId: string }) {
                               <span className="rl-text-primary truncate font-bold">
                                 {l.name}
                               </span>
-                              <span className="rounded bg-indigo-500/20 px-1.5 py-0.5 font-mono text-[9px] font-black text-indigo-300">
+                              <span className="rl-accent-indigo rounded bg-indigo-500/20 px-1.5 py-0.5 font-mono text-[9px] font-black">
                                 {l.groups.length > 1 ? `${l.groups.length} GROUPS · ${l.groupOperator}` : l.operator}
                               </span>
                             </div>
@@ -716,8 +759,8 @@ export function GuildDashboardClient({ guildId }: { guildId: string }) {
                         key={p.label}
                         className={`flex items-center gap-1.5 rounded-xl border px-2.5 py-1.5 text-[11px] font-semibold ${
                           p.ok
-                            ? "border-emerald-500/25 bg-emerald-500/10 text-emerald-300"
-                            : "border-rose-500/35 bg-rose-500/10 text-rose-300"
+                            ? "rl-accent-emerald border-emerald-500/30 bg-emerald-500/10"
+                            : "rl-accent-rose border-rose-500/35 bg-rose-500/10"
                         }`}
                       >
                         {p.ok ? (

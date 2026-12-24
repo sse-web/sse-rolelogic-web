@@ -115,23 +115,23 @@ export function TopNavbar() {
   }
 
   return (
-    <header className="sticky top-0 z-40 border-b border-indigo-500/15 bg-[#060a18]/90 backdrop-blur-xl">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
+    <header className="rl-header sticky top-0 z-40 border-b backdrop-blur-xl">
+      <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-2 px-3 sm:h-16 sm:gap-3 sm:px-6 lg:px-8">
         {/* Brand Logo */}
-        <Link href="/" className="flex min-w-0 items-center gap-2.5">
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500 via-violet-500 to-cyan-400 text-white shadow-lg shadow-indigo-500/30">
-            <Orbit className="h-5 w-5" />
+        <Link href="/" className="flex min-w-0 items-center gap-2 sm:gap-2.5">
+          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500 via-violet-500 to-cyan-400 text-white shadow-lg shadow-indigo-500/30 sm:h-9 sm:w-9">
+            <Orbit className="h-4 w-4 sm:h-5 sm:w-5" />
           </div>
           <div className="min-w-0 leading-tight">
             <div className="flex items-center gap-1.5">
-              <span className="truncate text-sm font-black tracking-tight text-white">
+              <span className="rl-text-primary whitespace-nowrap text-[13px] font-black tracking-tight sm:text-sm">
                 SSE ROLELOGIC
               </span>
-              <span className="hidden rounded-full border border-indigo-400/30 bg-indigo-500/15 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-indigo-300 sm:inline-block">
+              <span className="rl-accent-indigo hidden rounded-full border border-indigo-400/30 bg-indigo-500/15 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider sm:inline-block">
                 Role Orbit
               </span>
             </div>
-            <div className="hidden truncate text-[10px] text-slate-400 min-[380px]:block">
+            <div className="rl-text-muted hidden truncate text-[10px] sm:block">
               Discord Role Automation Studio
             </div>
           </div>
@@ -142,9 +142,7 @@ export function TopNavbar() {
           <Link
             href="/"
             className={`rounded-xl px-3.5 py-2 text-xs font-semibold transition ${
-              pathname === "/"
-                ? "bg-indigo-500/20 text-indigo-300"
-                : "text-slate-300 hover:bg-slate-800/70 hover:text-white"
+              pathname === "/" ? "rl-nav-link-active" : "rl-nav-link"
             }`}
           >
             Home
@@ -152,9 +150,7 @@ export function TopNavbar() {
           <Link
             href="/dashboard"
             className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold transition ${
-              pathname.startsWith("/dashboard")
-                ? "bg-indigo-500/20 text-indigo-300"
-                : "text-slate-300 hover:bg-slate-800/70 hover:text-white"
+              pathname.startsWith("/dashboard") ? "rl-nav-link-active" : "rl-nav-link"
             }`}
           >
             <LayoutDashboard className="h-3.5 w-3.5" />
@@ -165,16 +161,16 @@ export function TopNavbar() {
               href={botInviteUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1 rounded-xl px-3.5 py-2 text-xs font-semibold text-slate-300 transition hover:bg-slate-800/70 hover:text-white"
+              className="rl-nav-link inline-flex items-center gap-1 rounded-xl px-3.5 py-2 text-xs font-semibold transition"
             >
-              <Plus className="h-3.5 w-3.5 text-emerald-400" />
+              <Plus className="h-3.5 w-3.5 text-emerald-500" />
               Invite Bot
             </a>
           )}
         </nav>
 
         {/* Right Controls */}
-        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+        <div className="flex shrink-0 items-center gap-1 sm:gap-2">
           {/* Mobile navigation (the center links are hidden below md) */}
           <div ref={mobileRef} className="relative md:hidden">
             <button
@@ -186,30 +182,28 @@ export function TopNavbar() {
               }}
               aria-label={mobileOpen ? "Close menu" : "Open menu"}
               aria-expanded={mobileOpen}
-              className="rl-tap flex items-center justify-center rounded-xl border border-slate-800 bg-slate-900/90 p-2 text-slate-300 transition hover:border-indigo-500/60 hover:text-white"
+              className="rl-nav-btn rl-tap flex items-center justify-center rounded-xl border p-1.5 transition sm:p-2"
             >
               {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
             </button>
             {mobileOpen && (
-              <nav className="fixed inset-x-3 top-[4.25rem] z-50 space-y-1 rounded-2xl border border-slate-700/80 bg-[#0b1124] p-2 shadow-2xl">
+              <nav className="rl-dropdown fixed inset-x-3 top-[4rem] z-50 space-y-1 rounded-2xl border p-2 shadow-2xl">
                 <Link
                   href="/"
-                  className={`flex items-center gap-2 rounded-xl px-3 py-3 text-sm font-semibold ${
-                    pathname === "/" ? "bg-indigo-500/20 text-indigo-300" : "text-slate-200 hover:bg-slate-800/80"
+                  className={`flex items-center gap-2 rounded-xl px-3 py-3 text-sm font-semibold transition ${
+                    pathname === "/" ? "rl-nav-link-active" : "rl-nav-link"
                   }`}
                 >
-                  <Orbit className="h-4 w-4 text-indigo-400" />
+                  <Orbit className="h-4 w-4 text-indigo-500" />
                   Home
                 </Link>
                 <Link
                   href="/dashboard"
-                  className={`flex items-center gap-2 rounded-xl px-3 py-3 text-sm font-semibold ${
-                    pathname.startsWith("/dashboard")
-                      ? "bg-indigo-500/20 text-indigo-300"
-                      : "text-slate-200 hover:bg-slate-800/80"
+                  className={`flex items-center gap-2 rounded-xl px-3 py-3 text-sm font-semibold transition ${
+                    pathname.startsWith("/dashboard") ? "rl-nav-link-active" : "rl-nav-link"
                   }`}
                 >
-                  <LayoutDashboard className="h-4 w-4 text-indigo-400" />
+                  <LayoutDashboard className="h-4 w-4 text-indigo-500" />
                   Dashboard
                 </Link>
                 {botInviteUrl && (
@@ -217,9 +211,9 @@ export function TopNavbar() {
                     href={botInviteUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="flex items-center gap-2 rounded-xl px-3 py-3 text-sm font-semibold text-slate-200 hover:bg-slate-800/80"
+                    className="rl-nav-link flex items-center gap-2 rounded-xl px-3 py-3 text-sm font-semibold transition"
                   >
-                    <Plus className="h-4 w-4 text-emerald-400" />
+                    <Plus className="h-4 w-4 text-emerald-500" />
                     Invite Bot
                   </a>
                 )}
@@ -232,12 +226,12 @@ export function TopNavbar() {
             type="button"
             onClick={toggleMode}
             aria-label="Toggle theme"
-            className="rl-tap flex items-center justify-center rounded-xl border border-slate-800 bg-slate-900/90 p-2 text-slate-300 transition hover:border-indigo-500/60 hover:text-white"
+            className="rl-nav-btn rl-tap flex items-center justify-center rounded-xl border p-1.5 transition sm:p-2"
           >
             {mode === "dark" ? (
               <Sun className="h-4 w-4 text-amber-400" />
             ) : (
-              <Moon className="h-4 w-4 text-indigo-400" />
+              <Moon className="h-4 w-4 text-indigo-600" />
             )}
           </button>
 
@@ -251,22 +245,22 @@ export function TopNavbar() {
                 setMobileOpen(false);
               }}
               aria-label="SSE Ecosystem Apps"
-              className={`rl-tap flex items-center justify-center rounded-xl border p-2 transition ${
+              className={`rl-tap flex items-center justify-center rounded-xl border p-1.5 transition sm:p-2 ${
                 launcherOpen
-                  ? "border-indigo-500 bg-indigo-500/20 text-indigo-300"
-                  : "border-slate-800 bg-slate-900/90 text-slate-300 hover:border-indigo-500/60 hover:text-white"
+                  ? "rl-accent-indigo border-indigo-500 bg-indigo-500/20"
+                  : "rl-nav-btn"
               }`}
             >
               <LayoutGrid className="h-4 w-4" />
             </button>
 
             {launcherOpen && (
-              <div className="fixed inset-x-3 top-[4.25rem] z-50 max-h-[75dvh] overflow-y-auto rounded-2xl border border-slate-700/80 bg-[#0b1124] p-3 shadow-2xl sm:absolute sm:inset-x-auto sm:right-0 sm:top-12 sm:w-72">
+              <div className="rl-dropdown fixed inset-x-3 top-[4rem] z-50 max-h-[75dvh] overflow-y-auto rounded-2xl border p-3 shadow-2xl sm:absolute sm:inset-x-auto sm:right-0 sm:top-12 sm:w-72">
                 <div className="mb-2 flex items-center justify-between px-1">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                  <span className="rl-text-muted text-[10px] font-bold uppercase tracking-wider">
                     SSE Ecosystem
                   </span>
-                  <span className="rounded-full bg-emerald-500/15 px-2 py-0.5 text-[9px] font-bold text-emerald-300">
+                  <span className="rl-accent-emerald rounded-full bg-emerald-500/15 px-2 py-0.5 text-[9px] font-bold">
                     SSO Connected
                   </span>
                 </div>
@@ -276,18 +270,18 @@ export function TopNavbar() {
                     target="_blank"
                     rel="noreferrer"
                     onClick={() => setLauncherOpen(false)}
-                    className="flex flex-col gap-1.5 rounded-xl border border-slate-800 bg-slate-950/80 p-2.5 transition hover:border-indigo-500/60"
+                    className="rl-inset flex flex-col gap-1.5 rounded-xl p-2.5 transition hover:border-indigo-500/60"
                   >
                     <div className="flex items-center justify-between">
-                      <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-500/15 text-emerald-400">
+                      <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-500/15 text-emerald-500">
                         <ShieldCheck className="h-4 w-4" />
                       </span>
-                      <ExternalLink className="h-3 w-3 text-slate-500" />
+                      <ExternalLink className="rl-text-muted h-3 w-3" />
                     </div>
-                    <div className="truncate text-xs font-bold text-white">
+                    <div className="rl-text-primary truncate text-xs font-bold">
                       SSE Accounts
                     </div>
-                    <div className="truncate text-[10px] text-slate-400">
+                    <div className="rl-text-muted truncate text-[10px]">
                       Central SSO
                     </div>
                   </a>
@@ -299,7 +293,7 @@ export function TopNavbar() {
                       target="_blank"
                       rel="noreferrer"
                       onClick={() => setLauncherOpen(false)}
-                      className="flex flex-col gap-1.5 rounded-xl border border-slate-800 bg-slate-950/80 p-2.5 transition hover:border-indigo-500/60"
+                      className="rl-inset flex flex-col gap-1.5 rounded-xl p-2.5 transition hover:border-indigo-500/60"
                     >
                       <div className="flex items-center justify-between">
                         {app.icon ? (
@@ -314,18 +308,18 @@ export function TopNavbar() {
                             className="flex h-7 w-7 items-center justify-center rounded-lg"
                             style={{
                               backgroundColor: `${app.accent || "#6366f1"}22`,
-                              color: app.accent || "#818cf8",
+                              color: app.accent || "#6366f1",
                             }}
                           >
                             <Globe className="h-3.5 w-3.5" />
                           </span>
                         )}
-                        <ExternalLink className="h-3 w-3 text-slate-500" />
+                        <ExternalLink className="rl-text-muted h-3 w-3" />
                       </div>
-                      <div className="truncate text-xs font-bold text-white">
+                      <div className="rl-text-primary truncate text-xs font-bold">
                         {app.name}
                       </div>
-                      <div className="truncate text-[10px] text-slate-400">
+                      <div className="rl-text-muted truncate text-[10px]">
                         {app.badge}
                       </div>
                     </a>
@@ -337,7 +331,7 @@ export function TopNavbar() {
 
           {/* User Pill / Sign In */}
           {loadingAuth ? (
-            <div className="h-9 w-24 animate-pulse rounded-xl bg-slate-800" />
+            <div className="rl-inset h-9 w-16 animate-pulse rounded-xl sm:w-24" />
           ) : user ? (
             <div ref={userMenuRef} className="relative">
               <button
@@ -347,7 +341,7 @@ export function TopNavbar() {
                   setLauncherOpen(false);
                   setMobileOpen(false);
                 }}
-                className="flex items-center gap-2 rounded-xl border border-slate-800 bg-slate-900/90 py-1.5 pl-1.5 pr-2.5 text-xs font-semibold text-white transition hover:border-indigo-500/60"
+                className="rl-nav-btn rl-text-primary flex items-center gap-1.5 rounded-xl border py-1 pl-1 pr-1.5 text-xs font-semibold transition sm:gap-2 sm:py-1.5 sm:pl-1.5 sm:pr-2.5"
               >
                 {user.image ? (
                   // eslint-disable-next-line @next/next/no-img-element
@@ -357,23 +351,23 @@ export function TopNavbar() {
                     className="h-6 w-6 rounded-lg object-cover"
                   />
                 ) : (
-                  <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-indigo-600 text-[10px] font-black">
+                  <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-indigo-600 text-[10px] font-black text-white">
                     {user.name.slice(0, 2).toUpperCase()}
                   </span>
                 )}
                 <span className="hidden max-w-[110px] truncate sm:inline">
                   {user.name}
                 </span>
-                <ChevronDown className="h-3.5 w-3.5 text-slate-400" />
+                <ChevronDown className="rl-text-muted h-3.5 w-3.5" />
               </button>
 
               {userMenuOpen && (
-                <div className="fixed inset-x-3 top-[4.25rem] z-50 rounded-2xl border border-slate-700/80 bg-[#0b1124] p-2 shadow-2xl sm:absolute sm:inset-x-auto sm:right-0 sm:top-12 sm:w-56">
-                  <div className="border-b border-slate-800 px-3 py-2">
-                    <div className="truncate text-xs font-bold text-white">
+                <div className="rl-dropdown fixed inset-x-3 top-[4rem] z-50 rounded-2xl border p-2 shadow-2xl sm:absolute sm:inset-x-auto sm:right-0 sm:top-12 sm:w-56">
+                  <div className="rl-divider border-b px-3 py-2">
+                    <div className="rl-text-primary truncate text-xs font-bold">
                       {user.name}
                     </div>
-                    <div className="truncate text-[10px] text-slate-400">
+                    <div className="rl-text-muted truncate text-[10px]">
                       {user.email}
                     </div>
                   </div>
@@ -381,9 +375,9 @@ export function TopNavbar() {
                     <Link
                       href="/dashboard"
                       onClick={() => setUserMenuOpen(false)}
-                      className="flex items-center gap-2 rounded-xl px-3 py-2 text-xs font-semibold text-slate-200 hover:bg-slate-800/80"
+                      className="rl-nav-link flex items-center gap-2 rounded-xl px-3 py-2 text-xs font-semibold transition"
                     >
-                      <LayoutDashboard className="h-3.5 w-3.5 text-indigo-400" />
+                      <LayoutDashboard className="h-3.5 w-3.5 text-indigo-500" />
                       My Discord Servers
                     </Link>
                     <a
@@ -391,15 +385,15 @@ export function TopNavbar() {
                       target="_blank"
                       rel="noreferrer"
                       onClick={() => setUserMenuOpen(false)}
-                      className="flex items-center gap-2 rounded-xl px-3 py-2 text-xs font-semibold text-slate-200 hover:bg-slate-800/80"
+                      className="rl-nav-link flex items-center gap-2 rounded-xl px-3 py-2 text-xs font-semibold transition"
                     >
-                      <ShieldCheck className="h-3.5 w-3.5 text-emerald-400" />
+                      <ShieldCheck className="h-3.5 w-3.5 text-emerald-500" />
                       SSE Accounts Profile
                     </a>
                     <button
                       type="button"
                       onClick={() => void handleLogout()}
-                      className="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-xs font-semibold text-rose-400 hover:bg-rose-500/10"
+                      className="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-xs font-semibold text-rose-500 hover:bg-rose-500/10"
                     >
                       <LogOut className="h-3.5 w-3.5" />
                       Sign Out
@@ -411,7 +405,7 @@ export function TopNavbar() {
           ) : (
             <a
               href="/api/auth/login?next=/dashboard"
-              className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-indigo-500 to-violet-600 px-3 py-2.5 text-xs font-bold text-white shadow-lg shadow-indigo-500/25 transition hover:brightness-110 sm:px-4"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-indigo-500 to-violet-600 px-2.5 py-2 text-xs font-bold text-white shadow-lg shadow-indigo-500/25 transition hover:brightness-110 sm:px-4 sm:py-2.5"
             >
               <LogIn className="h-3.5 w-3.5" />
               Sign In

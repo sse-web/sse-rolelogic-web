@@ -250,7 +250,7 @@ export default function ServerPickerPage() {
                       </div>
                     </div>
 
-                    <div className="flex items-center justify-between border-t border-slate-800/70 pt-3 text-[11px]">
+                    <div className="flex items-center justify-between rl-divider border-t pt-3 text-[11px]">
                       <div className="rl-text-muted flex items-center gap-3">
                         <span className="inline-flex items-center gap-1">
                           <GitBranch className="h-3 w-3 text-violet-400" />
@@ -316,7 +316,7 @@ export default function ServerPickerPage() {
                         href={buildGuildInvite(g.id)}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex shrink-0 items-center gap-1 rounded-xl border border-indigo-500/40 bg-indigo-500/15 px-3 py-1.5 text-[11px] font-bold text-indigo-300 hover:bg-indigo-500/25"
+                        className="inline-flex shrink-0 items-center gap-1 rounded-xl border border-indigo-500/40 bg-indigo-500/15 px-3 py-1.5 text-[11px] font-bold rl-accent-indigo hover:bg-indigo-500/25"
                       >
                         <Plus className="h-3.5 w-3.5" />
                         Invite

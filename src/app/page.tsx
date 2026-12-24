@@ -53,7 +53,7 @@ export default async function LandingPage() {
       {/* Cosmic Hero + Live Solar System */}
       <section className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
         <div className="space-y-5 lg:col-span-5">
-          <span className="inline-flex items-center gap-2 rounded-full border border-indigo-400/30 bg-indigo-500/15 px-3.5 py-1 text-[11px] font-bold uppercase tracking-wider text-indigo-300">
+          <span className="inline-flex items-center gap-2 rounded-full rl-accent-indigo border border-indigo-500/30 bg-indigo-500/12 px-3.5 py-1 text-[11px] font-bold uppercase tracking-wider">
             <Sparkles className="h-3.5 w-3.5 text-cyan-400" />
             Discord Role Automation · SSE Ecosystem
           </span>
@@ -111,7 +111,7 @@ export default async function LandingPage() {
               <div className="rl-text-muted text-[10px] font-bold uppercase tracking-wider">
                 Autorole Guilds
               </div>
-              <div className="mt-1 text-2xl font-black text-cyan-400">
+              <div className="mt-1 rl-accent-cyan text-2xl font-black">
                 {stats.totalAutoroles}
               </div>
             </div>
@@ -119,7 +119,7 @@ export default async function LandingPage() {
               <div className="rl-text-muted text-[10px] font-bold uppercase tracking-wider">
                 Reaction Panels
               </div>
-              <div className="mt-1 text-2xl font-black text-emerald-400">
+              <div className="mt-1 rl-accent-emerald text-2xl font-black">
                 {stats.totalPanels}
               </div>
             </div>
@@ -127,7 +127,7 @@ export default async function LandingPage() {
               <div className="rl-text-muted text-[10px] font-bold uppercase tracking-wider">
                 Tracked Roles
               </div>
-              <div className="mt-1 text-2xl font-black text-violet-400">
+              <div className="mt-1 rl-accent-violet text-2xl font-black">
                 {stats.totalTracked}
               </div>
             </div>
@@ -162,7 +162,7 @@ export default async function LandingPage() {
               Pausing a rule freezes existing managed roles safely without
               stripping members.
             </p>
-            <div className="rl-inset rounded-xl px-3 py-2 font-mono text-[11px] text-indigo-300">
+            <div className="rl-inset rl-accent-indigo rounded-xl px-3 py-2 font-mono text-[11px] font-semibold">
               IF @VIP AND @Active → GRANT @Legend
             </div>
           </div>
@@ -179,7 +179,7 @@ export default async function LandingPage() {
               join. Bots are skipped automatically, and Autorole roles are
               protected from accidental removal by other engines.
             </p>
-            <div className="rl-inset rounded-xl px-3 py-2 font-mono text-[11px] text-cyan-300">
+            <div className="rl-inset rl-accent-cyan rounded-xl px-3 py-2 font-mono text-[11px] font-semibold">
               ON JOIN → +@Member +@Verified
             </div>
           </div>
@@ -197,7 +197,7 @@ export default async function LandingPage() {
               panels in Embed or Plain text mode with Exclusive and Multi-Select
               groups (up to 25 roles per panel).
             </p>
-            <div className="rl-inset rounded-xl px-3 py-2 font-mono text-[11px] text-emerald-300">
+            <div className="rl-inset rl-accent-emerald rounded-xl px-3 py-2 font-mono text-[11px] font-semibold">
               Buttons · Dropdowns · Emoji · 5 Groups
             </div>
           </div>

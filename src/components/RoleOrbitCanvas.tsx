@@ -243,7 +243,7 @@ export function RoleOrbitCanvas({
         className={`rl-orbit-system relative mx-auto mt-3 flex w-full max-w-[440px] items-center justify-center ${
           paused ? "rl-orbit-paused" : ""
         }`}
-        style={{ height: "calc(var(--ring-out) + 16px)" }}
+        style={{ height: "calc(var(--ring-out) + 48px)" }}
       >
         {/* Outer Orbit Ring: Reaction Roles */}
         <div
@@ -397,10 +397,10 @@ export function RoleOrbitCanvas({
             <img
               src={centerIconUrl}
               alt={centerTitle}
-              className="h-8 w-8 rounded-full border border-indigo-400/40 object-cover sm:h-10 sm:w-10"
+              className="h-7 w-7 rounded-full border border-indigo-400/40 object-cover sm:h-10 sm:w-10"
             />
           ) : (
-            <div className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-indigo-500 to-cyan-400 text-white shadow-inner sm:h-9 sm:w-9">
+            <div className="flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-br from-indigo-500 to-cyan-400 text-white shadow-inner sm:h-9 sm:w-9">
               <Sparkles className="h-4 w-4" />
             </div>
           )}

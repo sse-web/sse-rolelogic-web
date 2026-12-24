@@ -124,7 +124,7 @@ export function EmojiField({
         <div
           role="listbox"
           aria-label="Matching server emoji"
-          className="absolute left-0 top-full z-30 mt-1.5 w-[min(18rem,calc(100vw-2.5rem))] rounded-2xl border border-slate-700/80 bg-[#0b1124] p-1.5 shadow-2xl"
+          className="absolute left-0 top-full z-30 mt-1.5 w-[min(18rem,calc(100vw-2.5rem))] rounded-2xl border rl-dropdown p-1.5 shadow-2xl"
         >
           {suggestions.map((e) => (
             <button
@@ -137,7 +137,7 @@ export function EmojiField({
                 onChange(`:${e.name}:`);
                 setTouched(true);
               }}
-              className="flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-left text-xs text-slate-200 hover:bg-slate-800"
+              className="flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-left text-xs rl-text-primary hover:bg-indigo-500/10"
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={e.imageUrl} alt="" width={22} height={22} />
@@ -149,13 +149,13 @@ export function EmojiField({
 
       {open && (
         <div
-          className="absolute left-0 top-full z-30 mt-1.5 w-[min(19rem,calc(100vw-2.5rem))] space-y-2 rounded-2xl border border-slate-700/80 bg-[#0b1124] p-2 shadow-2xl"
+          className="absolute left-0 top-full z-30 mt-1.5 w-[min(19rem,calc(100vw-2.5rem))] space-y-2 rounded-2xl border rl-dropdown p-2 shadow-2xl"
           role="listbox"
           aria-label="Emoji"
         >
           {emojis.filter((e) => e.available).length > 0 && (
             <div>
-              <div className="px-1 pb-1 text-[10px] font-extrabold uppercase tracking-wider text-slate-400">
+              <div className="px-1 pb-1 text-[10px] font-extrabold uppercase tracking-wider rl-text-muted">
                 This server
               </div>
               <div className="grid max-h-36 grid-cols-8 gap-1 overflow-y-auto">
@@ -171,7 +171,7 @@ export function EmojiField({
                         setTouched(true);
                         setOpen(false);
                       }}
-                      className="flex h-9 items-center justify-center rounded-lg hover:bg-slate-800"
+                      className="flex h-9 items-center justify-center rounded-lg hover:bg-indigo-500/10"
                     >
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img src={e.imageUrl} alt={e.name} width={24} height={24} />
@@ -181,7 +181,7 @@ export function EmojiField({
             </div>
           )}
           <div>
-            <div className="px-1 pb-1 text-[10px] font-extrabold uppercase tracking-wider text-slate-400">
+            <div className="px-1 pb-1 text-[10px] font-extrabold uppercase tracking-wider rl-text-muted">
               Standard
             </div>
             <div className="grid grid-cols-8 gap-1">
@@ -194,14 +194,14 @@ export function EmojiField({
                     setTouched(true);
                     setOpen(false);
                   }}
-                  className="flex h-9 items-center justify-center rounded-lg text-lg hover:bg-slate-800"
+                  className="flex h-9 items-center justify-center rounded-lg text-lg hover:bg-indigo-500/10"
                 >
                   {e}
                 </button>
               ))}
             </div>
           </div>
-          <p className="px-1 text-[10px] leading-snug text-slate-400">
+          <p className="px-1 text-[10px] leading-snug rl-text-muted">
             Type an emoji, or <code className="text-slate-300">:name:</code> like in Discord
             (e.g. <code className="text-slate-300">:fire:</code>
             {emojis.length > 0 ? " or one of this server's emoji" : ""}).

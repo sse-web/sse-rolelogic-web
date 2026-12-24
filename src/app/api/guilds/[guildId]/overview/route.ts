@@ -7,7 +7,7 @@ import {
   fetchGuildDiscordContext,
   verifyGuildAccess,
 } from "@/lib/discord";
-import { getRoleLogicCollections, snowflakeToString } from "@/lib/mongodb";
+import { getGuildActivationStatus, getRoleLogicCollections, snowflakeToString } from "@/lib/mongodb";
 import { mapPanelDoc } from "@/lib/panels";
 import { mapLogicDoc } from "@/lib/logic";
 import type {
@@ -52,9 +52,10 @@ export async function GET(
     );
   }
 
-  const [discordCtx, cols] = await Promise.all([
+  const [discordCtx, cols, activationStatus] = await Promise.all([
     fetchGuildDiscordContext(guildId),
     getRoleLogicCollections(),
+    getGuildActivationStatus(guildId),
   ]);
 
   const [
@@ -149,6 +150,7 @@ export async function GET(
   return NextResponse.json(
     {
       botInstalled: true,
+      activationStatus,
       guild: discordCtx.guild || {
         id: guildId,
         name: access.guildName,

@@ -146,3 +146,5 @@ export interface AuditOverviewDTO {
   }>;
   recentSyncJobs: SyncJobDTO[];
 }
+
+export type ActivationStatus = "active" | "inactive" | "removed" | "unknown";
